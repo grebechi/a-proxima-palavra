@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<!-- A promessa desta página, escrita para o navegador cobrar: ela só fala com o próprio endereço. Qualquer envio para fora é bloqueado. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#202224">
+<title>A próxima palavra | grebechi</title>
+<meta name="description" content="Escreve uma frase e vê como um programa aposta na próxima palavra, com a conta aberta.">
+<meta property="og:title" content="A próxima palavra">
+<meta property="og:description" content="Escreve uma frase e vê como um programa aposta na próxima palavra, com a conta aberta.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://palavra.grebechi.dev/">
+<meta property="og:image" content="https://palavra.grebechi.dev/cartao.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icone.png">
+<script type="module" src="./src/main.ts"></script>
+</head>
+<body class="g-escuro">
+<header class="g-barra">
+  <a href="https://grebechi.dev" aria-label="Ir para grebechi.dev"><img src="./src/marca/gr-para-fundo-escuro.svg" alt="" width="42" height="24"></a>
+  <span class="g-caminho">a-proxima-palavra</span>
+</header>
+
+<main>
+  <section class="abertura">
+    <div class="fala">
+      <h1 class="g-t1">A próxima <span>palavra</span></h1>
+      <p>O teclado do celular tenta adivinhar o que você vai escrever. Aqui dá para ver a versão mais simples dessa aposta, com a conta aberta.</p>
+      <p class="acoes so-largo"><a class="g-tecla baixa enter" href="#conversa">Escrever uma frase</a></p>
+    </div>
+    <div class="cena" id="cena">
+      <svg viewBox="0 0 400 250" role="img" aria-label="Silhueta de um gato sentado no telhado, à noite, na frente da lua" preserveAspectRatio="xMidYMax slice">
+        <rect width="400" height="250" fill="#15233f"/>
+        <g fill="#f2f0eb" opacity=".75"><circle cx="42" cy="46" r="1.6"/><circle cx="96" cy="92" r="1.2"/><circle cx="128" cy="30" r="1.8"/><circle cx="342" cy="38" r="1.5"/><circle cx="372" cy="104" r="1.8"/><circle cx="60" cy="138" r="1.2"/><circle cx="310" cy="84" r="1.1"/><circle cx="180" cy="20" r="1.1"/></g>
+        <circle cx="236" cy="96" r="62" fill="#efe3b8"/>
+        <g fill="#0f1724">
+          <path d="M-10 250V214L200 158 410 214V250z"/>
+          <path d="M84 150h30v52H84zM79 143h40v10H79z"/>
+          <path d="M205 164C200 140 208 116 224 103C222 96 221 88 223 82L220 62 234 72Q242 69 250 72L264 62 261 82C263 92 260 101 254 106C268 118 274 142 269 170z"/>
+          <path class="rabo" d="M262 164C286 168 300 160 298 144 297 135 288 134 287 141" fill="none" stroke="#0f1724" stroke-width="9" stroke-linecap="round"/>
+        </g>
+        <g fill="none" stroke="#24344f" stroke-width="2"><path d="M-10 214L200 158 410 214M-10 232L200 176 410 232M-10 250L200 194 410 250"/></g>
+      </svg>
+      <div class="visor"><p class="frase-da-cena">O Afonso foi para o <b id="palavra-da-cena">telhado</b></p><ul id="apostas-da-cena"></ul></div>
+    </div>
+  </section>
+
+  <section class="lugar-da-conversa" id="conversa" aria-label="Escrever e ver as apostas">
+    <div class="tela" id="tela">
+      <div class="g-barra g-escuro"><button class="g-tecla baixa so-estreito" id="sair" type="button">Sair</button><span class="g-caminho so-largo">conversa</span><button class="g-tecla baixa so-estreito" id="abre-texto" type="button">O texto</button></div>
+      <div class="corpo">
+        <div class="conversa g-claro">
+          <div class="lista" id="lista" role="log" aria-label="Frases mandadas"><div class="vazio"><h2 class="g-t3">Escreve uma frase e manda</h2><p>Ninguém responde: a graça é tocar na frase depois e ver a chance de cada palavra.</p><p>Não sai do aparelho e não fica salvo.</p></div></div>
+          <div class="guia g-escuro" id="guia" hidden><div class="g-passos" id="passos"><i></i><i></i><i></i><i></i></div><p id="fala-do-guia" role="status"></p><div class="pe"><button class="g-tecla baixa lisa" id="pula" type="button">Pular</button><button class="g-tecla baixa" id="segue" type="button">Próximo</button></div></div>
+          <form class="escreve g-escuro" id="form">
+            <p class="diz" id="diz" role="status"></p>
+            <div class="apostas" id="apostas" role="group" aria-label="Apostas para a próxima palavra"></div>
+            <div class="campo"><input id="campo" aria-label="Escreve uma frase" placeholder="Escreve uma frase" enterkeyhint="send" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="g-tecla baixa" type="submit">Mandar</button></div>
+          </form>
+        </div>
+        <section class="lado g-claro" id="lado" aria-label="O texto e as contas" hidden></section>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fim">
+    <img class="retrato" src="./src/marca/retrato.jpg" alt="Gabriel sorrindo, de camisa preta" width="96" height="96">
+    <div>
+      <h2 class="g-t3">De onde veio a ideia</h2>
+      <p>O teclado já sugeria palavras antes de todo mundo falar em ChatGPT, e eu queria mostrar de onde pode vir uma sugestão dessas. Usei um texto sobre o Afonso, o meu gato, porque é pequeno e dá para conferir cada conta.</p>
+      <p>O texto foi feito para a demonstração. Os costumes dele são reais, os dias da semana não.</p>
+      <p>Isto é a versão mais simples da tarefa. Um modelo de verdade não guarda o texto, só números, e dá para ver um exemplo pequeno aqui também.</p>
+      <p class="acoes"><a class="g-tecla baixa" href="https://grebechi.dev">Conhecer o meu site</a><a class="g-tecla baixa" href="https://github.com/grebechi/a-proxima-palavra">Ver o código</a></p>
+    </div>
+    <img class="nome" src="./src/marca/nome-para-fundo-escuro.svg" alt="grebechi" width="150">
+    <p class="direitos">O que você escreve não sai do aparelho e não fica salvo. Gabriel Rebechi, 2026.</p>
+  </footer>
+</main>
+<nav class="g-rodape so-estreito" id="entrar" aria-label="Ações"><button class="g-tecla baixa enter" id="comecar" type="button">Escrever uma frase</button></nav>
+</body>
+</html>

@@ -1,0 +1,161 @@
+/* Design system grebechi. Cores e letras vêm do manual da marca; papéis, peças e tempos nascem aqui.
+   Precisa das fontes Martian Mono (75..112.5, 400..800) e Atkinson Hyperlegible Next (400..800). */
+:root{
+  /* cores da marca */
+  --g-grafite:#202224;--g-papel:#f2f0eb;--g-laranja:#ff7a3d;--g-azul-noite:#15233f;--g-garrafa:#103b32;
+  --g-pessego:#f7c3a3;--g-azul-claro:#b9cbe8;--g-menta:#b5d6c8;--g-palha:#efe3b8;--g-lilas:#d9d4ee;
+  --g-cinza:#5f6468;--g-plano:#34383c;
+  /* cores de apoio, em tons: 1 no fundo escuro, 2 no fundo claro, 3 para texto. Avisam e informam, nunca pedem ação */
+  --g-azul-1:#a9c4f2;--g-azul-2:#3a6ac4;--g-azul-3:#15233f;
+  --g-verde-1:#a8dcc3;--g-verde-2:#22795a;--g-verde-3:#103b32;
+  --g-lilas-1:#c9bef6;--g-lilas-2:#553ba6;--g-lilas-3:#2c2550;
+  /* amarelo não tem tom médio: escurecido, vira marrom. O par dele é o grafite */
+  --g-palha-1:#ffd15c;--g-palha-2:#202224;--g-palha-3:#202224;
+  --g-vermelho-1:#f2f0eb;--g-vermelho-2:#c9302a;--g-vermelho-3:#c9302a;
+  --g-fechar:#ff5f57;--g-minimizar:#febc2e;--g-expandir:#28c840;
+  /* letras */
+  --g-titulo:"Martian Mono",ui-monospace,monospace;--g-leitura:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --g-t-nota:15px;--g-t-corpo:17px;--g-t-destaque:20px;--g-t-3:20px;--g-t-2:clamp(24px,6.4vw,30px);--g-t-1:clamp(27px,7.6vw,44px);
+  /* espaços */
+  --g-1:4px;--g-2:8px;--g-3:12px;--g-4:16px;--g-5:24px;--g-6:32px;--g-7:48px;--g-8:72px;
+  /* cantos e toque */
+  --g-canto:6px;--g-toque:48px;
+  /* tempos e curvas */
+  --g-toca:70ms;--g-troca:150ms;--g-sai:190ms;--g-abre:210ms;--g-revela:230ms;--g-letra:44ms;--g-marca:320ms;
+  --g-espera:300ms;
+  --g-chega:cubic-bezier(0,0,.2,1);--g-parte:cubic-bezier(.4,0,1,1);--g-anda:cubic-bezier(.7,0,.2,1);--g-passos:steps(7);
+}
+/* papéis: escuro é o sistema, claro é onde se lê */
+.g-escuro{--g-fundo:var(--g-grafite);--g-texto:var(--g-papel);--g-texto-2:#c4c1ba;--g-linha:#4a4e52;--g-moldura:var(--g-plano);--g-tecla-cor:var(--g-papel);--g-campo:#2b2e31}
+.g-claro{--g-fundo:var(--g-papel);--g-texto:var(--g-grafite);--g-texto-2:var(--g-cinza);--g-linha:#cfccc5;--g-moldura:var(--g-grafite);--g-tecla-cor:#fff;--g-campo:#fff}
+.g-escuro,.g-claro{background:var(--g-fundo);color:var(--g-texto);font:var(--g-t-corpo)/1.5 var(--g-leitura)}
+:where(.g-escuro,.g-claro) :focus-visible{outline:3px solid var(--g-texto);outline-offset:4px}
+
+.g-t1,.g-t2,.g-t3{font-family:var(--g-titulo);font-stretch:87.5%;font-weight:700;letter-spacing:-.03em;line-height:1.18;margin:0;text-wrap:balance}
+.g-t1{font-size:var(--g-t-1)}.g-t2{font-size:var(--g-t-2)}.g-t3{font-size:var(--g-t-3)}
+
+/* tecla: tudo que abre alguma coisa. A lateral desce para a direita, e o toque empurra a tecla nessa direção */
+.g-tecla{--c:var(--g-tecla-cor,var(--g-papel));--lado:color-mix(in oklab,var(--c) var(--firmeza,66%),#000);--alto:6px;appearance:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none;text-align:left;
+  box-sizing:border-box;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:var(--g-3);min-height:118px;padding:14px;margin:0 var(--alto) var(--alto) 0;border-radius:var(--g-canto);
+  background:var(--c);color:var(--g-grafite);font:700 18px/1.15 var(--g-leitura);
+  box-shadow:1px 1px 0 var(--lado),2px 2px 0 var(--lado),3px 3px 0 var(--lado),4px 4px 0 var(--lado),5px 5px 0 var(--lado),6px 6px 0 var(--lado);transition:transform var(--g-toca),box-shadow var(--g-toca)}
+.g-tecla:is(:active,.baixo,[disabled]){transform:translate(calc(var(--alto) - 2px),calc(var(--alto) - 2px));box-shadow:1px 1px 0 var(--lado),2px 2px 0 var(--lado)}
+.g-tecla:focus-visible{outline-offset:8px}
+.g-tecla>svg{width:44px;height:44px;flex:none}
+.g-tecla.enter{--c:var(--g-laranja);flex-direction:row;align-items:center;min-height:76px;font-size:21px}
+.g-tecla.enter>svg{width:36px;height:36px}
+.g-tecla.baixa{min-height:var(--g-toque);flex-direction:row;align-items:center;justify-content:center;padding:8px 14px;font-size:17px;--alto:4px}
+.g-tecla.baixa:not(:active,.baixo,[disabled]){box-shadow:1px 1px 0 var(--lado),2px 2px 0 var(--lado),3px 3px 0 var(--lado),4px 4px 0 var(--lado)}
+.g-tecla.escura{--c:#5f6468;--lado:#202224;color:#fff}
+.g-tecla[disabled]{--c:#8d9196;cursor:not-allowed}
+/* pasta: plano liso com teclinhas dentro. Sem relevo, porque é um lugar e não um projeto */
+.g-pasta{appearance:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:left;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:var(--g-3);min-height:124px;padding:14px;margin:0;border-radius:var(--g-canto);background:var(--g-moldura);color:var(--g-papel);font:700 18px/1.15 var(--g-leitura);transition:background var(--g-troca)}
+.g-pasta:active{background:var(--g-cinza)}
+.g-pasta i{display:grid;grid-template-columns:repeat(4,22px);gap:9px 8px}
+.g-pasta i b{--lado:color-mix(in oklab,var(--c,var(--g-papel)) 66%,#000);height:18px;border-radius:3px;background:var(--c,var(--g-papel));box-shadow:1px 1px 0 var(--lado),2px 2px 0 var(--lado),3px 3px 0 var(--lado)}
+/* visor: tecla que já mostra algo verdadeiro sem abrir */
+.g-visor{align-self:stretch;border-radius:3px;background:var(--g-grafite);color:var(--g-papel);font:700 24px/1 var(--g-titulo);font-stretch:87.5%;letter-spacing:-.03em;padding:12px;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+
+/* janela: barra, conteúdo e rodapé com a volta sempre no mesmo lugar */
+.g-janela{border-radius:var(--g-canto);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.g-barra{display:flex;align-items:center;gap:var(--g-3);min-height:52px;padding:8px 16px;background:var(--g-moldura);color:var(--g-papel)}
+.g-barra>svg{height:24px;width:auto;flex:none}
+.g-conteudo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:24px 18px 32px}
+.g-rodape{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;padding:12px 12px 12px 16px;background:var(--g-moldura);--g-tecla-cor:var(--g-papel)}
+/* caminho: diz onde a pessoa está */
+.g-caminho{font:500 14px/1.4 var(--g-titulo);font-stretch:87.5%;letter-spacing:-.03em;color:var(--g-papel);overflow-wrap:anywhere}
+.g-cursor{display:inline-block;width:.6em;height:1.02em;margin-right:-.6em;vertical-align:-.14em;background:var(--g-laranja)}
+.g-caminho::after{content:"";display:inline-block;width:.6em;height:1.1em;margin:0 -.75em 0 .15em;vertical-align:-.2em;background:var(--g-laranja)}
+
+/* campo, lista, etiqueta, aviso */
+.g-campo{display:grid;gap:6px;font-weight:700}
+.g-campo small{font-size:var(--g-t-nota);font-weight:400;color:var(--g-texto-2)}
+.g-campo :is(input,textarea,select){box-sizing:border-box;width:100%;min-height:var(--g-toque);padding:11px 13px;border:2px solid var(--g-texto-2);border-radius:var(--g-canto);background:var(--g-campo);color:var(--g-texto);font:400 17px/1.4 var(--g-leitura);caret-color:var(--g-laranja)}
+.g-campo input:is([type=date],[type=time],[type=datetime-local]){-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left} /* no iPhone, o campo de data tem largura própria e alargava a tela */
+.g-campo input::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
+.g-campo :is(input,textarea,select):focus{outline:3px solid var(--g-laranja);outline-offset:0;border-color:var(--g-texto)}
+/* formulário fica sempre em .g-claro: no grafite o vermelho não alcança 4,5 */
+.g-campo .erro{color:var(--g-vermelho-2);font-weight:700}.g-campo:has(.erro) :is(input,textarea){border-color:var(--g-vermelho-2)}
+.g-lista{list-style:none;margin:0;padding:0}.g-lista li{padding:14px 0;border-bottom:1px solid var(--g-linha)}
+.g-lista b,.g-lista span{display:block}.g-lista b{font-size:18px;line-height:1.25}.g-lista span{color:var(--g-texto-2);font-size:16px}
+.g-etiqueta{display:inline-block;padding:3px 10px;border-radius:3px;background:var(--c,var(--g-palha));color:var(--g-grafite);font:700 15px/1.4 var(--g-leitura)}
+.g-link{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.azul{--f1:var(--g-azul-1);--f2:var(--g-azul-2);--f3:var(--g-azul-3)}.verde{--f1:var(--g-verde-1);--f2:var(--g-verde-2);--f3:var(--g-verde-3)}.lilas{--f1:var(--g-lilas-1);--f2:var(--g-lilas-2);--f3:var(--g-lilas-3)}.palha{--f1:var(--g-palha-1);--f2:var(--g-palha-2);--f3:var(--g-palha-3)}.vermelho{--f1:var(--g-vermelho-1);--f2:var(--g-vermelho-2);--f3:var(--g-vermelho-3)}
+/* CAMADAS. O que se aperta tem borda visível pela lateral; o que flutua inverte o fundo ou escurece a tela.
+   --firmeza: quanto da cor sobra na lateral. No claro ela escurece mais, porque é ela que recorta a tecla. */
+.g-escuro{--firmeza:66%}.g-claro{--firmeza:54%}
+/* chave: vazia no fundo escuro, inválida no claro. Assim a peça segue sempre o fundo MAIS PRÓXIMO, mesmo com um dentro do outro */
+.g-escuro{--no-escuro: ;}.g-claro{--no-escuro:initial}
+/* botões: cinco pesos */
+.g-tecla.lisa{--c:transparent;box-shadow:none!important;color:var(--g-texto);background:none;margin:0 4px 4px 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.g-tecla.lisa:active{transform:none;text-decoration-thickness:4px}
+.g-tecla.apaga{--x:var(--no-escuro) var(--g-papel);--y:var(--no-escuro) var(--g-vermelho-2);--c:var(--x,var(--g-vermelho-2));color:var(--y,#fff)}
+.g-tecla.escolha[aria-pressed=true]{--x:var(--no-escuro) var(--g-azul-1);--y:var(--no-escuro) var(--g-grafite);--c:var(--x,var(--g-azul-2));color:var(--y,#fff);transform:translate(2px,2px);box-shadow:1px 1px 0 var(--lado),2px 2px 0 var(--lado)}
+/* aviso: selo com ícone, título e o que fazer. Sempre o contrário do fundo: pastel vivo no escuro, tom médio no claro */
+.g-aviso{--a:var(--no-escuro) var(--f1);--b1:var(--no-escuro) var(--g-grafite);--d1:var(--no-escuro) var(--f2);--e1:var(--no-escuro) #fff;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:14px;border-radius:var(--g-canto);background:var(--a,var(--f2));color:var(--b1,var(--g-papel))}
+.g-aviso .selo{grid-row:span 2;width:40px;height:40px;border-radius:4px;background:var(--d1,var(--f1));color:var(--e1,var(--f3));display:grid;place-items:center;--ic-s:currentColor}.g-aviso .selo .ic{width:26px;height:26px}
+/* erro no escuro vai em papel, com selo vermelho: pastel de vermelho seria rosa */
+.g-aviso.vermelho{--a:var(--no-escuro) var(--g-papel)}
+/* menu e aviso que flutuam sem escurecer a tela */
+.g-flutua{border-radius:var(--g-canto);padding:8px;display:grid}
+.g-flutua button{appearance:none;border:0;background:none;color:inherit;font:700 17px/1.2 var(--g-leitura);min-height:48px;padding:8px 10px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:4px;cursor:pointer}.g-flutua button .ic{width:24px;height:24px}
+.g-flutua.g-claro button:active{background:#dedad0}.g-flutua.g-escuro button:active{background:var(--g-plano)}
+/* popup: a tela escurece e a caixa é sempre papel, então os botões dentro dela têm sempre o mesmo fundo */
+.g-veu{background:rgba(20,21,22,.74);display:grid;place-items:center;padding:16px}
+.g-popup{width:min(100%,360px);padding:20px;border-radius:var(--g-canto)}.g-popup .fim{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+/* cartão vivo: informação com cor de apoio. Segue a mesma inversão do aviso */
+.g-cartao.palha{--ic-d:#8a5a00}
+.g-cartao{--a:var(--no-escuro) var(--f1);--b1:var(--no-escuro) var(--g-grafite);--d1:var(--no-escuro) var(--f3);--ic-d:var(--f2);display:grid;gap:4px;align-content:start;padding:14px;border-radius:var(--g-canto);background:var(--a,var(--f2));color:var(--b1,var(--g-papel))}.g-cartao small{font-size:15px;font-weight:700;color:var(--d1,var(--f1))}.g-cartao b{font-size:18px;line-height:1.25}
+/* janela com os três botões do Mac, só quando a tela simula um computador.
+   Com função: <button>, e o símbolo aparece ao passar o mouse, no foco do teclado e sempre no toque. Sem função: <i>, só a cor. */
+.g-luzes{display:flex;margin-left:-5px}.g-luzes :is(button,i){appearance:none;border:0;background:none;padding:0;width:23px;height:44px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}.g-luzes button{cursor:pointer}
+.g-luzes svg{width:14px;height:14px;border-radius:7px;background:var(--l);stroke:#3b1c05;stroke-width:2;fill:none}.g-luzes path{opacity:0}.g-luzes:is(:hover,:focus-within) button path{opacity:1}.g-luzes button:active svg{filter:brightness(.8)}
+@media(hover:none){.g-luzes button path{opacity:1}}
+/* mesa: onde a janela vive no computador. Grebechi.janela() cria o atalho e a doca */
+.g-mesa{position:relative;overflow:hidden}
+.g-janela.cheia{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;translate:none!important;border-radius:0;z-index:50}
+.g-atalho{position:absolute;left:14px;top:14px;appearance:none;border:0;background:none;color:var(--g-papel);font:700 15px var(--g-leitura);display:grid;justify-items:center;gap:6px;padding:10px;cursor:pointer;--ic-d:#5f6468}
+.g-doca{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:12px}
+/* carregando: só o traço e o pingo mudam; o nome fica parado */
+.g-carrega svg{display:block;width:100%;height:auto}
+.g-carrega .traco{animation:g-enche 2.2s linear infinite}.g-carrega .pingo{animation:g-acende 2.2s linear infinite}
+@keyframes g-enche{0%{clip-path:inset(0 100% 0 0)}32%,72%{clip-path:inset(0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes g-acende{0%,100%{opacity:0}32%,72%{opacity:1}}
+/* o bloco laranja que cobre e revela */
+.g-bloco{position:absolute;inset:0;z-index:9;background:var(--g-laranja);pointer-events:none}
+/* esqueleto: o lugar do que ainda vai chegar. Só aparece depois de --g-espera, para não piscar quando chega logo.
+   Peças em <i>: .linha (texto), .bloco (tecla, campo), .foto (com a proporção em --r). Lista: .g-esqueleto.lista com um <span> por item.
+   .g-foto vai na própria imagem: o brilho fica por baixo e some quando ela chega. Só para foto sem transparência */
+.g-esqueleto,.g-foto,.g-espera{--e1:color-mix(in oklab,var(--g-texto,var(--g-grafite)) 10%,transparent);--e2:color-mix(in oklab,var(--g-texto,var(--g-grafite)) 4%,transparent);--brilho:linear-gradient(100deg,var(--e1) 40%,var(--e2) 50%,var(--e1) 60%)}
+.g-esqueleto{display:grid;gap:var(--g-3);animation:g-surge var(--g-troca) var(--g-chega) var(--g-espera) both}
+.g-esqueleto>.diz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.g-esqueleto>[aria-hidden]{display:contents}
+.g-esqueleto i{display:block;width:var(--w,100%);height:var(--h,17px);border-radius:3px;background:var(--brilho) 0 0/300% 100%;animation:g-brilho 2.2s linear infinite}
+.g-esqueleto i.bloco{--h:48px;border-radius:var(--g-canto)}.g-esqueleto i.foto{height:auto;aspect-ratio:var(--r,4/5);border-radius:var(--g-canto)}
+.g-esqueleto.lista{gap:0}.g-esqueleto.lista>[aria-hidden]>span{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--g-linha)}.g-esqueleto.lista i+i{--h:14px;--w:80%}
+.g-foto{animation:g-foto 2.2s linear var(--g-espera) 6 forwards}
+.g-espera{background:var(--brilho) 0 0/300% 100%;animation:g-brilho 2.2s linear infinite,g-surge var(--g-troca) var(--g-chega) var(--g-espera) both}
+/* passos: uma barrinha por passo, como nas histórias do Instagram. Feitos cheios (.feito), o atual marcado (.agora), os seguintes vazios.
+   Quanto da barrinha está cheio vai em --p, de 0 a 1: o JS enche enquanto a tela espera e termina quando a resposta chega.
+   Vai logo abaixo da barra, no grafite, fora do que rola e da animação de entrada, para não piscar entre as telas */
+.g-passos{display:flex;gap:4px;padding:0 16px 8px}
+.g-passos>i{flex:1;height:4px;border-radius:2px;overflow:hidden;background:#4a4e52;--p:0}
+.g-passos>i::after{content:"";display:block;height:100%;background:var(--g-papel);transform-origin:left;transform:scaleX(var(--p))}
+.g-passos>.feito{--p:1}.g-passos>.agora{background:color-mix(in oklab,var(--g-papel) 38%,#4a4e52)}
+/* interruptor: liga e desliga na hora, sem "Salvar" depois. É um <button role="switch" aria-checked>, com um nome que diz
+   o que liga ("Cappuccino no cardápio"). O alvo tem 48 px; o desenho, 52 × 30. Ligado: grafite com a bolinha laranja */
+.g-interruptor{appearance:none;border:0;background:none;padding:0;flex:none;display:inline-grid;place-items:center;min-width:var(--g-toque);min-height:var(--g-toque);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.g-interruptor::before,.g-interruptor::after{content:"";grid-area:1/1;transition:background var(--g-troca) var(--g-chega),transform var(--g-troca) var(--g-chega)}
+.g-interruptor::before{width:52px;height:30px;border-radius:15px;background:#d9d6cf;box-shadow:inset 0 0 0 2px var(--g-cinza)}
+.g-interruptor::after{width:20px;height:20px;border-radius:50%;background:var(--g-cinza);transform:translateX(-11px)}
+.g-interruptor[aria-checked=true]::before{background:var(--g-grafite);box-shadow:none}
+.g-interruptor[aria-checked=true]::after{background:var(--g-laranja);transform:translateX(11px)}
+.g-interruptor:focus-visible{outline:none}.g-interruptor:focus-visible::before{outline:3px solid var(--g-laranja);outline-offset:3px}
+.g-interruptor[disabled],.g-interruptor[aria-disabled=true]{cursor:default;opacity:.55}
+@media (prefers-reduced-motion:reduce){.g-interruptor::before,.g-interruptor::after{transition:none}}
+@keyframes g-surge{from{opacity:0}to{opacity:1}}
+@keyframes g-brilho{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes g-foto{from{background:var(--brilho) 100% 0/300% 100%}to{background:var(--brilho) 0 0/300% 100%}}
+@keyframes g-foto-parada{to{background:var(--e1)}}
+@media(prefers-reduced-motion:reduce){.g-tecla,.g-pasta{transition:none}.g-carrega :is(.traco,.pingo){animation:none}
+  .g-esqueleto{animation-duration:0s}.g-esqueleto i{animation:none}.g-espera{animation:g-surge 0s var(--g-espera) both}.g-foto{animation:g-foto-parada 0s var(--g-espera) forwards}}
