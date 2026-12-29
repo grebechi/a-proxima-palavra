@@ -1,5 +1,7 @@
 # A próxima palavra
 
+No ar em [palavra.grebechi.dev](https://palavra.grebechi.dev).
+
 ![A abertura da página: um gato no telhado à noite e as apostas para "O Afonso foi para o": telhado 57%, sofá 29%, quintal 14%](docs/abertura.png)
 
 O teclado do celular tenta adivinhar o que você vai escrever. Esta página faz a versão mais simples dessa aposta, com a conta aberta: você escreve, escolhe entre três palavras, manda a frase e toca nela para ver de onde veio cada chance.
