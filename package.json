@@ -1,0 +1,27 @@
+{
+  "name": "a-proxima-palavra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Como um programa aposta na próxima palavra, com a conta aberta na tela.",
+  "author": "Gabriel Rebechi (https://grebechi.dev)",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "teste": "node --test testes/*.test.ts",
+    "modelo": "node scripts/modelo.ts",
+    "build": "tsc && vite build --base=./",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/martian-mono": "^6.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
