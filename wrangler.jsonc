@@ -1,0 +1,8 @@
+// Hospedagem: só arquivos parados na Cloudflare, sem código no servidor.
+{
+  "name": "a-proxima-palavra",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  // a Cloudflare cria o registro no DNS e o certificado deste endereço
+  "routes": [{ "pattern": "palavra.grebechi.dev", "custom_domain": true }]
+}
