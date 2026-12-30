@@ -95,6 +95,34 @@ mark{background:var(--c);color:var(--g-grafite);font-weight:700;border-radius:3p
 .treino .pe{font-variant-numeric:tabular-nums}#logo-do-treino{height:64px}#logo-do-treino svg{display:block;width:100%;height:100%}
 .muda{display:grid;gap:10px;justify-items:start;margin-bottom:18px}
 
+/* por que números: seis passos. Barra para cima é positivo, para baixo é negativo */
+.porque{display:flex;flex-direction:column;min-height:calc(100% + 24px + env(safe-area-inset-bottom));margin-bottom:calc(-24px - env(safe-area-inset-bottom))}
+.porque .topo{flex-wrap:wrap;padding-bottom:0;border:0;row-gap:2px}.porque .topo h2{flex:1}
+.porque nav{flex:1 0 100%;display:flex;gap:4px}
+.porque nav button{appearance:none;border:0;background:none;flex:1;height:28px;padding:0;cursor:pointer;touch-action:manipulation}
+.porque nav i{display:block;height:5px;border-radius:3px;background:#b9b5ab}.porque nav .feito i{background:var(--g-grafite)}.porque nav [aria-current] i{background:var(--g-laranja);height:9px}
+.passo{flex:1;display:grid;align-content:start;gap:12px;padding-bottom:18px;max-width:600px}.passo .nota,.passo .acoes{margin:0}.passo .acoes .g-tecla{padding-inline:11px;font-size:16px}
+.anda{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));z-index:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin:0 -18px;padding:10px 14px calc(10px + env(safe-area-inset-bottom)) 18px}
+.recado{background:#fff;border-radius:var(--g-canto);padding:11px 14px;line-height:1.4}.recado.certo{background:var(--g-verde-1)}.recado.errado{background:var(--g-palha)}.recado.fixo{min-height:94px}
+.linha-de-barras>b{display:block;margin-bottom:3px}
+.linha-de-barras>div,.perto{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;text-align:center}
+.linha-de-barras>div>*{appearance:none;border:0;padding:0;background:#e4e0d6;border-radius:4px;color:inherit;font:400 15px/1.5 var(--g-leitura);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.linha-de-barras>div>*>span{display:block}.linha-de-barras button{cursor:pointer;touch-action:manipulation}.linha-de-barras button[aria-pressed=true]{background:#fff;outline:3px solid var(--g-grafite)}
+.linha-de-barras .fechada{background:repeating-linear-gradient(135deg,#e4e0d6 0 6px,#dad5c9 6px 12px)}
+.tubo{position:relative;height:56px}.tubo::after{content:"";position:absolute;inset:50% 0 auto;border-top:1.5px solid #8b8f94}.tubo i{position:absolute;left:22%;right:22%;background:var(--g-laranja)}.tubo .desce{background:var(--g-azul-2)}
+.perto{font-size:14px;color:var(--g-texto-2)}.perto b{color:var(--g-texto)}
+.pesos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:16px}.pesos b{padding:2px 9px;border-radius:4px;background:var(--g-laranja)}.pesos .contra{background:var(--g-azul-2);color:#fff}
+.cartao{background:#fff;border-radius:var(--g-canto);padding:10px 14px;display:grid;gap:3px;box-shadow:inset 0 0 0 1px var(--g-linha);font-variant-numeric:tabular-nums}.cartao.ganha{box-shadow:inset 0 0 0 3px var(--g-verde-2)}
+.cabeca{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:baseline;border-bottom:1px solid var(--g-linha);padding-bottom:5px;margin-bottom:3px;font-size:18px}.cabeca em{font-style:normal;font-weight:700;color:var(--g-verde-2)}.cabeca small{font-size:15px;color:var(--g-texto-2)}.cabeca strong{font-size:24px;line-height:1;min-width:34px;text-align:right}
+.produto{display:grid;grid-template-columns:minmax(0,1fr) auto 50px 36px;gap:6px;align-items:center}.produto>:nth-child(n+3){text-align:right}.produto>:nth-child(3){color:var(--g-texto-2)}
+.muda-nota{display:flex;align-items:center;gap:4px}.muda-nota b{min-width:24px;text-align:center}.muda-nota .g-tecla{width:44px;min-height:44px;padding:0;font-size:22px}
+.apostas-do-modelo{list-style:none;margin:0;padding:0;display:grid;gap:8px}.apostas-do-modelo li{display:grid;grid-template-columns:92px minmax(0,1fr) 48px;gap:10px;align-items:center;overflow-wrap:anywhere}.apostas-do-modelo li>:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.apostas-do-modelo .barra{height:20px;overflow:visible;position:relative}.apostas-do-modelo u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--g-grafite)}
+.placar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;background:var(--g-grafite);color:var(--g-papel);border-radius:var(--g-canto);padding:11px 14px;font-variant-numeric:tabular-nums}
+.arrasta{display:grid;grid-template-columns:1fr auto}.arrasta input{grid-column:1/-1;appearance:none;width:100%;height:48px;margin:0;background:linear-gradient(#8b8f94,#8b8f94) center/100% 6px no-repeat;touch-action:pan-y;cursor:pointer}
+.arrasta input::-webkit-slider-thumb{appearance:none;width:40px;height:40px;border-radius:6px;background:var(--g-grafite);box-shadow:inset 0 0 0 4px var(--g-grafite),inset 0 0 0 7px var(--g-papel)}.arrasta input::-moz-range-thumb{width:40px;height:40px;border:0;border-radius:6px;background:var(--g-grafite)}
+#tabela{display:block;width:100%;border-radius:4px;cursor:pointer}
+
 /* fim da página */
 .fim{padding:44px var(--lado) 40px;display:grid;gap:18px;border-top:1px solid var(--g-linha)}
 .fim>div{display:grid;gap:14px;max-width:38em;line-height:1.5}.fim div p{color:var(--g-texto-2)}
@@ -116,7 +144,7 @@ mark{background:var(--c);color:var(--g-grafite);font-weight:700;border-radius:3p
   .lugar-da-conversa{display:block;padding:0 var(--lado) 72px}
   .tela{height:min(740px,calc(100dvh - 100px));min-height:560px;border-radius:var(--g-canto);overflow:hidden;box-shadow:0 0 0 2px var(--g-linha)}.tela .g-barra{background:var(--g-moldura)}
   .conversa{flex:0 0 420px;border-right:2px solid var(--g-grafite)}
-  .lado{flex:1;display:block!important;padding-inline:26px}
+  .lado{flex:1;display:block!important;padding-inline:26px}.anda{margin-inline:-26px;padding-inline:26px 22px}
   .fim{grid-template-columns:140px 1fr;column-gap:36px;padding-block:56px 48px}.retrato{width:140px;height:140px;grid-row:span 3}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rabo{animation:none}}

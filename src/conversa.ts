@@ -5,6 +5,7 @@ import { estado, problema, trocaTexto } from './estado.ts';
 import { aposta, corta, junta, PONTO, type Aposta } from './previsao/contagem.ts';
 import { contas, mostraConta } from './telas/conta.ts';
 import { mostraNumeros, paraTreino, treinar } from './telas/numeros.ts';
+import { mostraPorque } from './telas/porque.ts';
 import { mostraTexto } from './telas/texto.ts';
 import { comecaGuia } from './guia.ts';
 
@@ -39,6 +40,7 @@ function mostraLado() {
   const { vista } = estado;
   if (vista.tipo === 'texto') return mostra();
   if (vista.tipo === 'conta') return mostraConta(lado, estado.frases[vista.frase], vista.palavra);
+  if (vista.tipo === 'porque') return mostraPorque(lado);
   mostraNumeros(lado, vista);
 }
 
@@ -124,8 +126,9 @@ lado.addEventListener('click', (e) => {
     case 'edita': if (vista.tipo === 'texto') { vista.editando = !vista.editando; mostra(); if (vista.editando) lado.scrollTop = 0; } break;
     case 'original': trocaTexto(AFONSO); estado.vista = { tipo: 'texto' }; mostra(); break;
     case 'ajuda': comecaGuia(); break;
+    case 'porque': estado.vista = { tipo: 'porque', antes: vista }; mostraLado(); lado.scrollTop = 0; break;
     case 'numeros': estado.vista = { tipo: 'numeros', exemplo: 0, resposta: 0, antes: vista }; mostraLado(); lado.scrollTop = 0; break;
-    case 'sai': paraTreino(); if (vista.tipo === 'numeros') estado.vista = vista.antes; mostraLado(); lado.scrollTop = 0; break;
+    case 'sai': paraTreino(); if (vista.tipo === 'numeros' || vista.tipo === 'porque') estado.vista = vista.antes; mostraLado(); lado.scrollTop = 0; break;
     case 'treina': treinar(mostraLado); lado.scrollTop = 0; break;
     case 'cancela': paraTreino(); mostraLado(); break;
   }

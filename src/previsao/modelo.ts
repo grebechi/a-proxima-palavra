@@ -21,6 +21,12 @@ export type Volta = { volta: number; voltas: number; numeros: Float32Array };
 export type Parte = { palavra: string; dela: number[]; daResposta: number[]; soma: number };
 export type Nota = { resposta: string; partes: Parte[]; soDela: number; nota: number; chance: number };
 
+/** Os 6 primeiros números de uma palavra como resposta: os que combinam com a palavra mais distante das três de trás. */
+export function filaDaResposta({ palavras, numeros }: Modelo, palavra: string): number[] {
+  const inicio = palavras.length * TAMANHO + palavras.indexOf(palavra) * ENTRADA;
+  return numeros.slice(inicio, inicio + TAMANHO);
+}
+
 /** Aposta com um modelo pronto. Devolve todas as respostas, da maior chance para a menor, com a conta aberta. */
 export function apostaDoModelo({ palavras, numeros }: Modelo, tres: string[]): Nota[] {
   const respostas = palavras.length * TAMANHO; // onde começam os 18 de cada resposta
@@ -66,7 +72,7 @@ function sorteador(semente = 7) {
   return () => (semente = (semente * 1664525 + 1013904223) >>> 0) / 2 ** 32 - 0.5;
 }
 
-/** Treina parando de 3 em 3 voltas, para a tela mostrar os números mudando. No fim, devolve o modelo. */
+/** Treina parando a cada volta, para a tela mostrar os números mudando. A volta 0 são os sorteados. No fim, devolve o modelo. */
 export function* treinaEmVoltas(texto: string, voltas = 150): Generator<Volta, Modelo> {
   const sequencia = corta(texto).map((p) => p.palavra);
   if (sequencia[sequencia.length - 1] !== PONTO) sequencia.push(PONTO);
@@ -80,6 +86,7 @@ export function* treinaEmVoltas(texto: string, voltas = 150): Generator<Volta, M
   const embalo = new Float32Array(quantos), tremor = new Float32Array(quantos); // memória das voltas anteriores (método Adam)
   const x = new Float32Array(ENTRADA), mudaX = new Float32Array(ENTRADA), notas = new Float32Array(V);
 
+  yield { volta: 0, voltas, numeros: w };
   for (let volta = 1; volta <= voltas; volta++) {
     muda.fill(0);
 
@@ -121,7 +128,7 @@ export function* treinaEmVoltas(texto: string, voltas = 150): Generator<Volta, M
       tremor[i] = 0.999 * tremor[i] + 0.001 * g * g;
       w[i] -= (passo * (embalo[i] / acerto1)) / (Math.sqrt(tremor[i] / acerto2) + 1e-8);
     }
-    if (volta === 1 || volta % 3 === 0) yield { volta, voltas, numeros: w };
+    yield { volta, voltas, numeros: w };
   }
   return { palavras, numeros: Array.from(w, (n) => Math.round(n * 100) / 100) };
 }

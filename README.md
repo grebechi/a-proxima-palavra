@@ -28,9 +28,22 @@ Se a sequência nunca apareceu, ela tenta com 2 palavras, e depois com 1. É aí
 
 Um modelo de linguagem não guarda o texto, só números. A página tem um minúsculo, treinado com o mesmo texto: 6 números para cada palavra que entra e 19 para cada palavra que pode sair. São 3.925 números, e com eles "telhado" fica perto dos mesmos 57%.
 
-Dá para trocar o texto pelo seu e treinar de novo, no próprio navegador. Um modelo grande tem bilhões de números e faz muito mais contas no meio.
+### Por que números
 
-<img src="docs/numeros.png" width="300" alt="Os números do modelo, em quadradinhos laranja e azuis, e a comparação entre contar no texto e usar só os números">
+A página explica em seis passos, com uma ação em cada. O principal usa um exemplo inventado, com duas notas por palavra. A frase dá o peso de cada nota:
+
+| | É lugar? | É comida? | "foi para o…" (pesos 3 e −2) | "come…" (pesos −2 e 3) |
+|---|---|---|---|---|
+| telhado | 2 | 0 | **6** | −4 |
+| ração | 0 | 2 | −4 | **6** |
+
+Multiplicar faz a mesma nota ajudar numa frase e atrapalhar em outra. Somar dá um total só, para comparar. Treinar é mexer nas notas até o total certo ganhar.
+
+No modelo de verdade, ninguém escreve "é lugar". Os números começam sorteados e o treino vai corrigindo. Mesmo assim, "telhado" e "sofá" terminam com números quase iguais como resposta, porque no texto os dois vêm depois das mesmas palavras.
+
+<img src="docs/porque.png" width="300" alt="O passo que explica por que multiplicar e somar: com a frase “come…”, as notas são as mesmas, mas ração ganha de telhado">
+
+Dá para trocar o texto pelo seu e treinar de novo, no próprio navegador. Um modelo grande tem bilhões de números e faz muito mais contas no meio.
 
 ## O que você escreve não sai do aparelho
 
@@ -53,9 +66,10 @@ npm run dev
 |---|---|
 | `src/previsao/contagem.ts` | A conta: corta o texto, procura a sequência, conta o que veio depois. Comece por aqui |
 | `src/previsao/modelo.ts` | O modelo minúsculo: como ele aposta e como treina |
+| `src/previsao/notas.ts` | O exemplo inventado das notas e dos pesos |
 | `src/afonso.ts` | O texto |
 | `src/conversa.ts` | O campo, as três apostas e as frases mandadas |
-| `src/telas/` | O texto, a conta de uma frase e os números |
+| `src/telas/` | O texto, a conta de uma frase, os seis passos (`porque.ts`) e a conta completa do modelo (`numeros.ts`) |
 | `src/treino.worker.ts` | Roda o treino fora da tela, para a animação não travar |
 | `testes/` | As contas conferidas, com os números desta página |
 

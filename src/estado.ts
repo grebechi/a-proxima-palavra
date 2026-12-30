@@ -11,6 +11,7 @@ export type Frase = { passos: { p: Palavra; aposta: Aposta }[]; base: Palavra[];
 export type Vista =
   | { tipo: 'texto'; editando?: boolean }
   | { tipo: 'conta'; frase: number; palavra: number }
+  | { tipo: 'porque'; antes: Vista }
   | { tipo: 'numeros'; exemplo: number; resposta: number; antes: Vista; falhou?: boolean };
 
 export const estado = {

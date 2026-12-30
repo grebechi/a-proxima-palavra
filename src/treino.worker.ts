@@ -9,7 +9,7 @@ self.onmessage = async ({ data: { texto, dura } }: MessageEvent<{ texto: string;
     conta += performance.now() - antes;
     if (parada.done) return self.postMessage({ modelo: parada.value, segundos: conta / 1000 });
     const { volta, voltas, numeros } = parada.value;
-    self.postMessage({ volta, voltas, numeros: Float32Array.from(numeros) });
+    if (volta % 3 === 0) self.postMessage({ volta, voltas, numeros: Float32Array.from(numeros) });
     // "dura" é o tempo mínimo na tela: se a conta for mais rápida, ele espera um pouco entre as voltas, para dar para ver
     const adiantado = comecou + (dura * volta) / voltas - performance.now();
     if (adiantado > 4) await new Promise((pronto) => setTimeout(pronto, adiantado));

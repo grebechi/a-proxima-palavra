@@ -30,7 +30,7 @@ export function mostraTexto(lado: HTMLElement, vista: Extract<Vista, { tipo: 'te
       <button type="button" class="g-tecla baixa" data-faz="ajuda">Como funciona</button>
     </div>
     <p class="nota">Isto é a versão mais simples da tarefa. Um modelo de verdade não guarda o texto, só números.</p>
-    <div class="acoes"><button type="button" class="g-tecla baixa" data-faz="numeros">${texto === modelo.texto ? 'Ver os números' : 'Treinar com este texto'}</button></div>`;
+    <div class="acoes"><button type="button" class="g-tecla baixa" data-faz="${original ? 'porque' : 'numeros'}">${original || texto === modelo.texto ? 'Ver os números' : 'Treinar com este texto'}</button></div>`;
   if (vista.editando) return aviso();
   const aceso = lado.querySelector('mark');
   if (aceso && lado.offsetParent) lado.scrollTop += aceso.getBoundingClientRect().top - lado.getBoundingClientRect().top - 120;

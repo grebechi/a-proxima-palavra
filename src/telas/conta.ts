@@ -20,7 +20,7 @@ export function mostraConta(lado: HTMLElement, frase: Frase, qual: number) {
     ${maisOuMenos(frase, a, p, antes)}
     ${trechos(frase, a)}
     ${inteira(frase)}
-    <div class="acoes"><button type="button" class="g-tecla baixa" data-faz="numeros">E um modelo de verdade?</button></div>`;
+    <div class="acoes"><button type="button" class="g-tecla baixa" data-faz="porque">E um modelo de verdade?</button></div>`;
   const grafico = lado.querySelector<HTMLElement>('.colunas')!, atual = grafico.querySelector<HTMLElement>('[aria-pressed=true]')!;
   grafico.scrollLeft = atual.offsetLeft - grafico.clientWidth / 2;
 }

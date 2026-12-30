@@ -37,8 +37,8 @@ test('aprende outro texto, mesmo sem ponto no fim', () => {
   perto(primeira.chance, 2 / 3, 0.05, 'café');
 });
 
-test('avisa a cada 3 voltas, até o fim', () => {
+test('para em cada volta, dos números sorteados até o fim', () => {
   const voltas = [];
-  for (const v of treinaEmVoltas('Um dois. Um dois.', 9)) voltas.push(v.volta);
-  assert.deepEqual(voltas, [1, 3, 6, 9]);
+  for (const v of treinaEmVoltas('Um dois. Um dois.', 4)) voltas.push(v.volta);
+  assert.deepEqual(voltas, [0, 1, 2, 3, 4]);
 });

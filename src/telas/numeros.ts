@@ -85,6 +85,7 @@ export function mostraNumeros(lado: HTMLElement, vista: VistaDosNumeros) {
   lado.innerHTML = `${topo}
     ${velho ? `<div class="muda"><p>${ruim || `Você mudou o texto. Os números daqui ainda são do texto ${doAfonso ? 'do Afonso' : 'de antes'}.`}</p>${ruim ? '' : '<button type="button" class="g-tecla baixa enter" data-faz="treina">Treinar com este texto</button>'}</div>` : ''}
     ${vista.falhou ? '<p class="nota erro" role="status">O treino não funcionou neste navegador. Os números de antes continuam aqui.</p>' : ''}
+    ${vista.antes.tipo === 'porque' ? '' : '<div class="acoes"><button type="button" class="g-tecla baixa" data-faz="porque">Por que números?</button></div>'}
     <h3>O que um modelo guarda</h3>
     <canvas id="mapa" role="img" aria-label="Quadro com ${modelo.numeros.length} quadradinhos coloridos, um para cada número guardado"></canvas>
     <p class="nota">São os ${modelo.numeros.length.toLocaleString('pt-BR')} números de um modelo minúsculo, treinado com ${doAfonso ? 'o texto do Afonso' : 'o teu texto, neste aparelho'}. Cada quadradinho é um: laranja é positivo, azul é negativo. Nenhuma frase do texto está aí.${tempo}</p>
